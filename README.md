@@ -1,24 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KhojKaam
+
+KhojKaam is a local hiring concept app for shopkeepers and helpers. It showcases a lightweight matching flow: helpers swipe through nearby job posts, shopkeepers browse nearby talent, and contacts unlock once a match is requested. The UI is mobile-first with a bottom navigation and uses mock data stored in a client-side Zustand store.
+
+## Project Highlights
+
+- Two personas: `Helper` and `Shopkeeper` with tailored home screens.
+- Match scoring based on role, location, and availability.
+- Contact unlock flow that surfaces matched contact details.
+- Sample data for jobs and talent; no backend required.
+
+## Tech Stack
+
+- Next.js App Router
+- React
+- Tailwind CSS + daisyUI
+- Zustand (client state)
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` – start the dev server
+- `npm run build` – production build
+- `npm run start` – run the production server
+- `npm run lint` – lint the codebase
+
+## Key Paths
+
+- `src/app/page.tsx` – home feed and role-aware matching view
+- `src/app/auth/page.tsx` – login/signup role selection
+- `src/app/contacts/page.tsx` – unlocked contacts list
+- `src/app/profile/page.tsx` – profile placeholder
+- `src/features/jobs/store/useJobStore.ts` – Zustand store + mock data
+- `src/features/jobs/model/constants.ts` – sample jobs, categories, locations
+- `src/features/talent/data/sampleApplicants.ts` – sample talent cards
+
+## Notes
+
+- All data is mocked locally; there is no API integration yet.
+- Contact unlock is simulated via client state.
 
 ## Learn More
 

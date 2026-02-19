@@ -1,15 +1,23 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
+@plugin "daisyui";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5f1ea;
+  --foreground: #111111;
+  --surface: #ffffff;
+  --muted: #5b5b5b;
+  --font-body: "Space Grotesk";
+  --font-display: "Fraunces";
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +30,129 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), "Trebuchet MS", sans-serif;
+}
+
+.app-shell {
+  background-image: radial-gradient(
+      circle at top,
+      rgba(255, 245, 230, 0.9),
+      transparent 55%
+    ),
+    linear-gradient(180deg, #f7f2e9 0%, #f3eee6 55%, #efeae1 100%);
+}
+
+.page-shell {
+  background-image: radial-gradient(circle at top left, #fdf7ef 0%, #f5f1ea 45%),
+    radial-gradient(circle at 20% 20%, rgba(255, 230, 186, 0.5), transparent 60%),
+    radial-gradient(circle at 80% 0%, rgba(210, 228, 255, 0.6), transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(255, 214, 214, 0.45), transparent 55%);
+}
+
+.flow-toggle {
+  backdrop-filter: blur(12px);
+}
+
+.flow-pill {
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #3b3b3b;
+  transition: all 0.25s ease;
+}
+
+.flow-pill.is-active {
+  background: #111111;
+  color: #fefaf3;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.badge-soft {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: #111111;
+  color: #fef7e6;
+}
+
+.step-dot {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #111111;
+  color: #fef7e6;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.glass-card {
+  backdrop-filter: blur(18px);
+}
+
+.stagger > * {
+  animation: rise 0.6s ease both;
+}
+
+.stagger > *:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.stagger > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.stagger > *:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.cta-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.65rem 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #0b0b0b;
+  background: linear-gradient(135deg, #fbd38d 0%, #f6ad55 45%, #fbbf24 100%);
+  box-shadow: 0 14px 26px rgba(251, 191, 36, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 32px rgba(251, 191, 36, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.cta-button:disabled {
+  opacity: 0.55;
+  filter: grayscale(0.3);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), "Trebuchet MS", sans-serif;
+  }
 }
